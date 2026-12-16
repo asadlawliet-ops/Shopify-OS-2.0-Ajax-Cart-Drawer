@@ -1,73 +1,195 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-adl-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AsadDevLabs · Shopify OS 2.0 Ajax Cart Drawer + Quick-Add Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/adl-cart-drawer.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --demo-bg: #f8f7f4;
+      --demo-header-bg: rgb(248 247 244 / 0.88);
+      --demo-card-bg: #ffffff;
+      --demo-card-border: #eae6df;
+      --demo-pill-bg: #ebe7df;
+      --demo-pill-text: #55524d;
+      --demo-text: #141414;
+      --demo-muted: #66635e;
+      --demo-serif: 'Instrument Serif', Georgia, serif;
+      --demo-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    [data-adl-theme='dark'] {
+      --demo-bg: #0b0b0c;
+      --demo-header-bg: rgb(11 11 12 / 0.86);
+      --demo-card-bg: #141416;
+      --demo-card-border: rgb(255 255 255 / 0.08);
+      --demo-pill-bg: #18181b;
+      --demo-pill-text: #9b9b9f;
+      --demo-text: #f5f5f5;
+      --demo-muted: #8c8c92;
+    }
+
+    html {
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: #fafafa;
-      color: #141414;
+      min-height: 100vh;
+      font-family: var(--demo-sans);
+      background-color: var(--demo-bg);
+      color: var(--demo-text);
       -webkit-font-smoothing: antialiased;
+      transition: background-color 280ms ease, color 280ms ease;
     }
+
+    /* Architectural dark grid inspired by AsadDevLabs brand identity */
+    [data-adl-theme='dark'] body {
+      background-image:
+        radial-gradient(circle at 82% 8%, rgb(241 79 22 / 0.07), transparent 44%),
+        linear-gradient(to right, rgb(255 255 255 / 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(255 255 255 / 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 112px 112px, 112px 112px;
+    }
+
     .demo-header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgb(255 255 255 / 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgb(20 20 20 / 0.08);
+      background: var(--demo-header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--demo-card-border);
     }
+
     .demo-header__inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0.75rem 1.5rem;
+      padding: 0.85rem 1.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
+
     .demo-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.625rem;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.015em;
-    }
-    .demo-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      background: #f2f2f2;
-      color: #555;
-    }
-    .demo-actions {
       display: flex;
       align-items: center;
       gap: 0.75rem;
     }
+
+    .demo-monogram {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #18181b;
+      border: 1px solid rgb(255 255 255 / 0.12);
+      font-family: var(--demo-serif);
+      font-size: 1.05rem;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-monogram span {
+      color: #f14f16;
+    }
+
+    [data-adl-theme='dark'] .demo-monogram {
+      display: inline-flex;
+    }
+
+    .demo-wordmark {
+      font-family: var(--demo-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    [data-adl-theme='dark'] .demo-wordmark {
+      font-family: var(--demo-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .demo-pill {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--demo-pill-bg);
+      color: var(--demo-pill-text);
+      border: 1px solid var(--demo-card-border);
+    }
+
+    .demo-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .demo-theme-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--demo-pill-bg);
+      border: 1px solid var(--demo-card-border);
+    }
+
+    .demo-theme-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--demo-pill-text);
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .demo-theme-switch button.is-active {
+      background: var(--demo-card-bg);
+      color: var(--demo-text);
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+    }
+
     .demo-reset {
       font: inherit;
       font-size: 0.8125rem;
-      padding: 0.45rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid rgb(20 20 20 / 0.14);
-      background: #fff;
-      color: #141414;
+      font-weight: 500;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--demo-card-border);
+      background: transparent;
+      color: var(--demo-text);
       cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease;
     }
-    .demo-reset:hover { background: #f5f5f5; }
+
+    .demo-reset:hover {
+      background: var(--demo-pill-bg);
+    }
+
     .demo-main {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 2.25rem 1.5rem 4rem;
+      padding: 2.25rem 1.75rem 3.5rem;
     }
+
     .demo-hero {
       display: flex;
       flex-wrap: wrap;
@@ -76,35 +198,114 @@
       gap: 0.75rem;
       margin-bottom: 1.75rem;
     }
+
     .demo-hero h1 {
       margin: 0;
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
-      letter-spacing: -0.02em;
+      font-family: var(--demo-serif);
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
     }
+
+    [data-adl-theme='dark'] .demo-hero h1 {
+      font-family: var(--demo-sans);
+      font-size: clamp(1.7rem, 2.5vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .demo-hero h1 em {
+      font-style: normal;
+    }
+
+    [data-adl-theme='dark'] .demo-hero h1 em {
+      font-family: var(--demo-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.18em;
+      color: #f14f16;
+      letter-spacing: 0;
+    }
+
     .demo-hero p {
       margin: 0;
-      color: #5a5a5a;
-      font-size: 0.9375rem;
+      color: var(--demo-muted);
+      font-size: 0.875rem;
     }
+
+    .demo-hero strong {
+      color: var(--demo-text);
+      font-weight: 600;
+    }
+
     .adl-grid {
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 1.5rem;
+      gap: 1.35rem;
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+
     @media (max-width: 900px) {
       .adl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
     @media (max-width: 520px) {
       .adl-grid { grid-template-columns: 1fr; }
     }
+
     .demo-card-wrap {
-      background: #fff;
-      border: 1px solid rgb(20 20 20 / 0.08);
-      border-radius: 12px;
-      padding: 0.875rem;
+      background: var(--demo-card-bg);
+      border: 1px solid var(--demo-card-border);
+      border-radius: 14px;
+      padding: 0.9rem;
+      transition: border-color 220ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .demo-card-wrap:hover {
+      border-color: color-mix(in srgb, var(--demo-text) 20%, transparent);
+    }
+
+    /* Editorial serif drawer title in light mode */
+    [data-adl-theme='light'] .adl-cart-drawer__title {
+      font-family: var(--demo-serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    /* Virtual cursor for automated GIF recording (?record=1 only) */
+    .demo-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 99999;
+      width: 24px;
+      height: 24px;
+      margin: -12px 0 0 -12px;
+      border-radius: 999px;
+      background: rgb(241 79 22 / 0.22);
+      border: 2px solid #f14f16;
+      box-shadow: 0 4px 14px rgb(0 0 0 / 0.28);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(1);
+      transition: transform 60ms linear, opacity 180ms ease;
+    }
+
+    [data-adl-theme='light'] .demo-cursor {
+      background: rgb(20 20 20 / 0.14);
+      border-color: #141414;
+    }
+
+    .demo-cursor.is-visible { opacity: 1; }
+    .demo-cursor.is-clicking {
+      background: rgb(241 79 22 / 0.45);
+    }
+    [data-adl-theme='light'] .demo-cursor.is-clicking {
+      background: rgb(20 20 20 / 0.32);
     }
   </style>
 </head>
@@ -112,10 +313,15 @@
   <header class="demo-header">
     <div class="demo-header__inner">
       <div class="demo-brand">
-        <span>AsadDevLabs</span>
+        <span class="demo-monogram" aria-hidden="true">A<span>.</span></span>
+        <span class="demo-wordmark">AsadDevLabs</span>
         <span class="demo-pill">OS 2.0 Cart Drawer Demo</span>
       </div>
       <div class="demo-actions">
+        <div class="demo-theme-switch" role="group" aria-label="Color theme">
+          <button type="button" data-theme-btn="light" aria-pressed="false" onclick="window.ADL_DEMO?.setTheme('light')">Light</button>
+          <button type="button" data-theme-btn="dark" class="is-active" aria-pressed="true" onclick="window.ADL_DEMO?.setTheme('dark')">Dark</button>
+        </div>
         <button type="button" class="demo-reset" onclick="window.ADL_DEMO?.reset()">Reset cart</button>
         <a
           href="#cart"
@@ -126,9 +332,9 @@
           aria-expanded="false"
           aria-label="Cart (0)"
         >
-          <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
           <span class="adl-cart-icon__count" data-adl-cart-count aria-hidden="true" hidden>0</span>
         </a>
@@ -138,7 +344,7 @@
 
   <main id="shop" class="demo-main">
     <div class="demo-hero">
-      <h1>Featured products</h1>
+      <h1>Featured <em>products</em></h1>
       <p>Free shipping at <strong>$75.00</strong> · Powered by native Web Components &amp; Section Rendering API</p>
     </div>
 
@@ -146,7 +352,7 @@
       <li class="demo-card-wrap">
         <article class="adl-card">
           <a href="#linen-overshirt" class="adl-card__media" style="--adl-card-ratio: 4 / 5;" tabindex="-1" aria-hidden="true">
-            <img class="adl-card__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23efe6d8'/%3E%3Cstop offset='1' stop-color='%23d9c8ae'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Cg fill='%23b49a76'%3E%3Cpath d='M140 150l60-30 60 30 50 40-25 45-25-15v170H140V220l-25 15-25-45z'/%3E%3C/g%3E%3C/svg%3E" alt="">
+            <img class="adl-card__img" data-demo-img="overshirt" src="./images/dark-overshirt.jpg" alt="Linen Overshirt">
           </a>
           <div class="adl-card__info">
             <h3 class="adl-card__title"><a href="#linen-overshirt">Linen Overshirt</a></h3>
@@ -173,7 +379,7 @@
       <li class="demo-card-wrap">
         <article class="adl-card">
           <a href="#stoneware-mug" class="adl-card__media" style="--adl-card-ratio: 4 / 5;" tabindex="-1" aria-hidden="true">
-            <img class="adl-card__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e3e9ea'/%3E%3Cstop offset='1' stop-color='%23c4d2d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Cg fill='%237f989c'%3E%3Crect x='135' y='180' width='130' height='150' rx='18'/%3E%3Cpath d='M265 210h25a30 30 0 010 60h-25v-18h22a12 12 0 000-24h-22z'/%3E%3C/g%3E%3C/svg%3E" alt="">
+            <img class="adl-card__img" data-demo-img="mug" src="./images/dark-mug.jpg" alt="Stoneware Mug">
             <span class="adl-card__badge">Sale</span>
           </a>
           <div class="adl-card__info">
@@ -197,7 +403,7 @@
       <li class="demo-card-wrap">
         <article class="adl-card">
           <a href="#canvas-tote" class="adl-card__media" style="--adl-card-ratio: 4 / 5;" tabindex="-1" aria-hidden="true">
-            <img class="adl-card__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f1e3d3'/%3E%3Cstop offset='1' stop-color='%23e2c4a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Cg fill='%23c0835a'%3E%3Crect x='120' y='200' width='160' height='170' rx='10'/%3E%3Cpath d='M160 200v-30a40 40 0 0180 0v30h-14v-30a26 26 0 00-52 0v30z'/%3E%3C/g%3E%3C/svg%3E" alt="">
+            <img class="adl-card__img" data-demo-img="tote" src="./images/dark-tote.jpg" alt="Canvas Tote">
           </a>
           <div class="adl-card__info">
             <h3 class="adl-card__title"><a href="#canvas-tote">Canvas Tote</a></h3>
@@ -220,7 +426,7 @@
       <li class="demo-card-wrap">
         <article class="adl-card">
           <a href="#wool-beanie" class="adl-card__media" style="--adl-card-ratio: 4 / 5;" tabindex="-1" aria-hidden="true">
-            <img class="adl-card__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e4e2e7'/%3E%3Cstop offset='1' stop-color='%23c9c5d0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Cg fill='%236f6a7a'%3E%3Cpath d='M120 300a80 90 0 01160 0z'/%3E%3Crect x='110' y='295' width='180' height='40' rx='10'/%3E%3Ccircle cx='200' cy='200' r='18'/%3E%3C/g%3E%3C/svg%3E" alt="">
+            <img class="adl-card__img" data-demo-img="beanie" src="./images/dark-beanie.jpg" alt="Wool Beanie">
           </a>
           <div class="adl-card__info">
             <h3 class="adl-card__title"><a href="#wool-beanie">Wool Beanie</a></h3>
@@ -245,6 +451,7 @@
   <adl-cart-drawer
     id="AdlCartDrawer"
     class="adl-cart-drawer"
+    data-adl-theme="dark"
     data-section-id="adl-cart-drawer"
     data-item-count="0"
     data-msg-updated="Cart updated."
@@ -281,6 +488,7 @@
     </dialog>
   </adl-cart-drawer>
 
+  <div id="demo-cursor" class="demo-cursor" aria-hidden="true"></div>
   <script src="./mock-cart.js"></script>
   <script src="../assets/adl-cart-drawer.js" defer="defer"></script>
 </body>

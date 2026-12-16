@@ -39,6 +39,7 @@
 <adl-cart-drawer
   id="AdlCartDrawer"
   class="adl-cart-drawer"
+  data-adl-theme="{{ section.settings.color_scheme }}"
   data-section-id="{{ section.id }}"
   data-item-count="{{ cart.item_count }}"
   data-msg-updated="{{ section.settings.msg_updated | escape }}"
@@ -244,6 +245,22 @@
     {
       "type": "header",
       "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Theme preset",
+      "options": [
+        {
+          "value": "light",
+          "label": "Light editorial"
+        },
+        {
+          "value": "dark",
+          "label": "Dark obsidian"
+        }
+      ],
+      "default": "light"
     },
     {
       "type": "color",

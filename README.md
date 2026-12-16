@@ -2,20 +2,43 @@
 
 # Shopify OS 2.0 Ajax Cart Drawer + Quick-Add
 
-**A zero-dependency, drop-in cart drawer and quick-add module for any Shopify Online Store 2.0 theme.**
+**A zero-dependency, drop-in cart drawer and quick-add module for any Shopify Online Store 2.0 theme — shipping with built-in Light Editorial and Dark Obsidian themes.**
 
 Built and maintained by **[AsadDevLabs](https://www.asaddevlabs.site/)** · MIT License
 
 ![Liquid](https://img.shields.io/badge/Liquid-OS%202.0-95BF47?logo=shopify&logoColor=white)
 ![Vanilla JS](https://img.shields.io/badge/JS-ES2022%20Web%20Components-F7DF1E?logo=javascript&logoColor=black)
-![Dependencies](https://img.shields.io/badge/dependencies-0-141414)
-![License](https://img.shields.io/badge/license-MIT-F14F16)
+![Bundle](https://img.shields.io/badge/JS%20size-~5%20KB%20gzipped-141414)
+![Themes](https://img.shields.io/badge/Themes-Light%20%26%20Dark-F14F16)
+![License](https://img.shields.io/badge/license-MIT-141414)
 
 </div>
 
-![Demo of the cart drawer and quick add](preview/demo.gif)
+<br/>
 
-> Want to test it locally without a Shopify store? Open [`demo/index.html`](demo/index.html) in any browser — it runs the real module JS/CSS against a lightweight offline Cart API stub.
+### Live Interaction Preview — Dark Obsidian Theme
+
+![Dark Obsidian Ajax Cart Drawer and Quick-Add walkthrough](preview/demo-dark.gif)
+
+### Live Interaction Preview — Light Editorial Theme
+
+![Light Editorial Ajax Cart Drawer and Quick-Add walkthrough](preview/demo-light.gif)
+
+> **Try it locally without a Shopify store:** clone the repo and open [`demo/index.html`](demo/index.html) in any browser. It runs the real module JS & CSS with a live Light/Dark theme toggle against a lightweight offline Cart & Section Rendering API stub.
+
+---
+
+## Dual-Theme Visual Gallery
+
+Switch between **Light editorial** and **Dark obsidian** directly from the Shopify Theme Editor (`Theme preset` setting) or customize every token via `--adl-*` CSS custom properties.
+
+| Dark Obsidian — Storefront Grid | Dark Obsidian — Ajax Cart Drawer |
+| :---: | :---: |
+| ![Dark Obsidian Storefront Grid](preview/dark-storefront.png) | ![Dark Obsidian Ajax Cart Drawer](preview/dark-drawer.png) |
+
+| Light Editorial — Storefront Grid | Light Editorial — Ajax Cart Drawer |
+| :---: | :---: |
+| ![Light Editorial Storefront Grid](preview/light-storefront.png) | ![Light Editorial Ajax Cart Drawer](preview/light-drawer.png) |
 
 ---
 
@@ -25,17 +48,19 @@ Cart drawer and quick-add apps typically inject 100–300 KB of third-party Java
 
 This module replaces them with native theme code:
 
-- **~5 KB gzipped JS (unminified), zero dependencies**: no jQuery, no framework, no app script.
+- **~5 KB gzipped JS (unminified), zero dependencies**: no jQuery, no framework, no third-party app script.
 - **Server-rendered truth**: the drawer is Liquid. After each cart change, Shopify re-renders it in the **same request** (bundled Section Rendering API), so discounts, selling plans, line-item properties and inventory limits always match checkout.
+- **Built-in Light & Dark themes**: editorial light and matte obsidian dark palettes included out of the box, driven by clean `--adl-*` tokens.
 - **Progressive enhancement**: without JavaScript, quick add posts to `/cart/add` and the cart icon links to `/cart`.
 - **Accessible by default**: native `<dialog>` modal (focus trap, `Esc`, inert background), focus returns to the trigger, labelled controls, `aria-live` status updates, `role="alert"` errors and a labelled progress bar.
-- **Theme-editor native**: every label, color and threshold is an OS 2.0 schema setting. The drawer opens automatically when you select its section in the editor.
+- **Theme-editor native**: every label, color, preset and threshold is an OS 2.0 schema setting. The drawer opens automatically when you select its section in the editor.
 
 ## Features
 
 | Feature | Details |
 | --- | --- |
-| Slide-out cart drawer | Native `<dialog>`, animated, respects `prefers-reduced-motion` |
+| Dual theme presets | Built-in **Light editorial** and **Dark obsidian** presets via `data-adl-theme` |
+| Slide-out cart drawer | Native `<dialog>`, spring-eased motion, respects `prefers-reduced-motion` |
 | Line-item controls | Quantity stepper, typed quantity, remove; honors variant quantity rules (min/max/increment) |
 | Free shipping progress | Configurable threshold and messages with an `[amount]` token |
 | Discounts | Line-level and cart-level discount display |
@@ -75,10 +100,10 @@ sequenceDiagram
 ```text
 shopify-ajax-cart-starter/
 ├── assets/
-│   ├── adl-cart-drawer.css      # All styles, themed with --adl-* custom properties
+│   ├── adl-cart-drawer.css      # Light & Dark styles, themed with --adl-* custom properties
 │   └── adl-cart-drawer.js       # <adl-cart-drawer> + <adl-quick-add> Web Components
 ├── sections/
-│   ├── adl-cart-drawer.liquid   # Static drawer section with schema settings
+│   ├── adl-cart-drawer.liquid   # Static drawer section with Light/Dark preset & schema settings
 │   └── adl-quick-add-grid.liquid# Optional showcase grid (collection + quick add)
 ├── snippets/
 │   ├── adl-cart-icon.liquid     # Header trigger with live count bubble
@@ -86,15 +111,21 @@ shopify-ajax-cart-starter/
 │   ├── adl-product-card.liquid  # Minimal product card used by the grid
 │   └── adl-quick-add.liquid     # Progressive-enhancement quick-add form
 ├── demo/
-│   ├── index.html               # Local interactive preview (no Shopify store required)
-│   └── mock-cart.js             # Offline Cart + Section Rendering API stub for demo/
+│   ├── index.html               # Local interactive preview with Light/Dark switcher
+│   ├── mock-cart.js             # Offline Cart + Section Rendering API stub for demo/
+│   └── images/                  # Studio product photography (Light & Dark sets)
 ├── preview/
-│   └── demo.gif                 # Recorded interactive walkthrough
+│   ├── demo-dark.gif            # Recorded Dark Obsidian walkthrough
+│   ├── demo-light.gif           # Recorded Light Editorial walkthrough
+│   ├── dark-storefront.png      # Dark theme storefront preview
+│   ├── dark-drawer.png          # Dark theme cart drawer preview
+│   ├── light-storefront.png     # Light theme storefront preview
+│   └── light-drawer.png         # Light theme cart drawer preview
 ├── LICENSE
 └── README.md
 ```
 
-Every file is namespaced `adl-`, so nothing collides with your theme's existing `cart-drawer`, `card-product` or `product-form` files.
+Every module file is namespaced `adl-`, so nothing collides with your theme's existing `cart-drawer`, `card-product` or `product-form` files.
 
 ## Installation (drop-in)
 
@@ -106,7 +137,7 @@ Copy `assets/`, `sections/` and `snippets/` into your theme, either through **On
 
 ```bash
 shopify theme pull --store your-store.myshopify.com
-# copy the module folders into the pulled theme, then:
+# copy assets/, sections/ and snippets/ into the pulled theme, then:
 shopify theme push --unpublished
 ```
 
@@ -152,11 +183,11 @@ Either add the **ADL Quick-add grid** section to any template in the theme edito
 
 ### 6. Customize
 
-Open the theme editor. The **ADL Cart drawer** section exposes every label, the free shipping threshold, colors, drawer width and corner radius.
+Open the theme editor. The **ADL Cart drawer** section lets you pick **Light editorial** or **Dark obsidian**, plus every label, free shipping threshold, custom colors, drawer width and corner radius.
 
 ## Theming
 
-All visual tokens are CSS custom properties. The section's color settings write the first four; override any of them in your theme CSS:
+All visual tokens are CSS custom properties. Set `data-adl-theme="dark"` on any parent container (or choose **Dark obsidian** in the Theme Editor) to switch palettes, or override any token in your theme CSS:
 
 ```css
 :root {
@@ -164,19 +195,20 @@ All visual tokens are CSS custom properties. The section's color settings write 
   --adl-color-text: #141414;
   --adl-color-accent: #141414;          /* buttons, progress bar, count bubble */
   --adl-color-accent-contrast: #ffffff;
-  --adl-color-success: #1f7a4d;
-  --adl-color-error: #b42318;
-  --adl-color-overlay: rgb(0 0 0 / 0.45);
-  --adl-radius: 8px;
-  --adl-drawer-width: 420px;
-  --adl-space: 1.25rem;
+  --adl-color-shipping-bg: #f6f3ee;
+  --adl-color-success: #15803d;
+  --adl-color-error: #dc2626;
+  --adl-color-overlay: rgb(10 10 12 / 0.36);
+  --adl-radius: 10px;
+  --adl-drawer-width: 440px;
+  --adl-space: 1.5rem;
   --adl-font-size: 0.9375rem;
-  --adl-duration: 280ms;
-  --adl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --adl-duration: 360ms;
+  --adl-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 ```
 
-Fonts come from your theme. The module never sets a `font-family`.
+Fonts come from your theme. The module never forces a `font-family`.
 
 ## JavaScript API
 
