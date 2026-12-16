@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AsadDevLabs · Shopify OS 2.0 Ajax Cart Drawer + Quick-Add Demo</title>
+  <link rel="stylesheet" href="../assets/adl-cart-drawer.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: #fafafa;
+      color: #141414;
+      -webkit-font-smoothing: antialiased;
+    }
+    .demo-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgb(255 255 255 / 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgb(20 20 20 / 0.08);
+    }
+    .demo-header__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .demo-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.015em;
+    }
+    .demo-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #f2f2f2;
+      color: #555;
+    }
+    .demo-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .demo-reset {
+      font: inherit;
+      font-size: 0.8125rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid rgb(20 20 20 / 0.14);
+      background: #fff;
+      color: #141414;
+      cursor: pointer;
+    }
+    .demo-reset:hover { background: #f5f5f5; }
+    .demo-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 4rem;
+    }
+    .demo-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+    .demo-hero h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+    .demo-hero p {
+      margin: 0;
+      color: #5a5a5a;
+      font-size: 0.9375rem;
+    }
+    .adl-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    @media (max-width: 900px) {
+      .adl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .adl-grid { grid-template-columns: 1fr; }
+    }
+    .demo-card-wrap {
+      background: #fff;
+      border: 1px solid rgb(20 20 20 / 0.08);
+      border-radius: 12px;
+      padding: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-header">
+    <div class="demo-header__inner">
+      <div class="demo-brand">
+        <span>AsadDevLabs</span>
+        <span class="demo-pill">OS 2.0 Cart Drawer Demo</span>
+      </div>
+      <div class="demo-actions">
+        <button type="button" class="demo-reset" onclick="window.ADL_DEMO?.reset()">Reset cart</button>
+        <a
+          href="#cart"
+          class="adl-cart-icon"
+          data-adl-cart-open
+          data-adl-cart-label="Cart"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-label="Cart (0)"
+        >
+          <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="adl-cart-icon__count" data-adl-cart-count aria-hidden="true" hidden>0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="shop" class="demo-main">
+    <div class="demo-hero">
+      <h1>Featured products</h1>
+      <p>Free shipping at <strong>$75.00</strong> · Powered by native Web Components &amp; Section Rendering API</p>
+    </div>
+
+    <ul class="adl-grid" role="list">
+      <li class="demo-card-wrap">
+        <article class="adl-card">
+          <a href="#linen-overshirt" class="adl-card__media" style="--adl-card-ratio: 4 / 5;" tabindex="-1" aria-hidden="true">
+            <img class="adl-card__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23efe6d8'/%3E%3Cstop offset='1' stop-color='%23d9c8ae'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Cg fill='%23b49a76'%3E%3Cpath d='M140 150l60-30 60 30 50 40-25 45-25-15v170H140V220l-25 15-25-45z'/%3E%3C/g%3E%3C/svg%3E" alt="">
+          </a>
+          <div class="adl-card__info">
+            <h3 class="adl-card__title"><a href="#linen-overshirt">Linen Overshirt</a></h3>
+            <p class="adl-card__price"><span>$56.00</span></p>
+          </div>
+          <adl-quick-add class="adl-quick-add">
+            <form method="post" action="/cart/add" class="adl-quick-add__form" novalidate>
+              <input type="hidden" name="quantity" value="1">
+              <label class="adl-visually-hidden" for="AdlQuickAddVariant-demo-1001">Choose option: Linen Overshirt</label>
+              <select id="AdlQuickAddVariant-demo-1001" name="id" class="adl-quick-add__select">
+                <option value="1001" selected>Sand / M</option>
+                <option value="1001">Sand / L</option>
+              </select>
+              <button type="submit" class="adl-button adl-quick-add__button" data-demo-btn="1001">
+                <span class="adl-quick-add__label">Add to cart</span>
+                <span class="adl-spinner" aria-hidden="true"></span>
+              </button>
+              <p class="adl-quick-add__error" role="alert" data-adl-quick-add-error hidden></p>
+            </form>
+          </adl-quick-add>
+        </article>
+      </li>
+
+      <li class="demo-card-wrap">
+        <article class="adl-card">
+          <a href="#stoneware-mug" class="adl-card__media" style="--adl-card-ratio: 4 / 5;" tabindex="-1" aria-hidden="true">
+            <img class="adl-card__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e3e9ea'/%3E%3Cstop offset='1' stop-color='%23c4d2d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Cg fill='%237f989c'%3E%3Crect x='135' y='180' width='130' height='150' rx='18'/%3E%3Cpath d='M265 210h25a30 30 0 010 60h-25v-18h22a12 12 0 000-24h-22z'/%3E%3C/g%3E%3C/svg%3E" alt="">
+            <span class="adl-card__badge">Sale</span>
+          </a>
+          <div class="adl-card__info">
+            <h3 class="adl-card__title"><a href="#stoneware-mug">Stoneware Mug</a></h3>
+            <p class="adl-card__price"><span>$18.00</span><s>$24.00</s></p>
+          </div>
+          <adl-quick-add class="adl-quick-add">
+            <form method="post" action="/cart/add" class="adl-quick-add__form" novalidate>
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="id" value="1002">
+              <button type="submit" class="adl-button adl-quick-add__button" data-demo-btn="1002">
+                <span class="adl-quick-add__label">Add to cart</span>
+                <span class="adl-spinner" aria-hidden="true"></span>
+              </button>
+              <p class="adl-quick-add__error" role="alert" data-adl-quick-add-error hidden></p>
+            </form>
+          </adl-quick-add>
+        </article>
+      </li>
+
+      <li class="demo-card-wrap">
+        <article class="adl-card">
+          <a href="#canvas-tote" class="adl-card__media" style="--adl-card-ratio: 4 / 5;" tabindex="-1" aria-hidden="true">
+            <img class="adl-card__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f1e3d3'/%3E%3Cstop offset='1' stop-color='%23e2c4a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Cg fill='%23c0835a'%3E%3Crect x='120' y='200' width='160' height='170' rx='10'/%3E%3Cpath d='M160 200v-30a40 40 0 0180 0v30h-14v-30a26 26 0 00-52 0v30z'/%3E%3C/g%3E%3C/svg%3E" alt="">
+          </a>
+          <div class="adl-card__info">
+            <h3 class="adl-card__title"><a href="#canvas-tote">Canvas Tote</a></h3>
+            <p class="adl-card__price"><span>$32.00</span></p>
+          </div>
+          <adl-quick-add class="adl-quick-add">
+            <form method="post" action="/cart/add" class="adl-quick-add__form" novalidate>
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="id" value="1003">
+              <button type="submit" class="adl-button adl-quick-add__button" data-demo-btn="1003">
+                <span class="adl-quick-add__label">Add to cart</span>
+                <span class="adl-spinner" aria-hidden="true"></span>
+              </button>
+              <p class="adl-quick-add__error" role="alert" data-adl-quick-add-error hidden></p>
+            </form>
+          </adl-quick-add>
+        </article>
+      </li>
+
+      <li class="demo-card-wrap">
+        <article class="adl-card">
+          <a href="#wool-beanie" class="adl-card__media" style="--adl-card-ratio: 4 / 5;" tabindex="-1" aria-hidden="true">
+            <img class="adl-card__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e4e2e7'/%3E%3Cstop offset='1' stop-color='%23c9c5d0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23g)'/%3E%3Cg fill='%236f6a7a'%3E%3Cpath d='M120 300a80 90 0 01160 0z'/%3E%3Crect x='110' y='295' width='180' height='40' rx='10'/%3E%3Ccircle cx='200' cy='200' r='18'/%3E%3C/g%3E%3C/svg%3E" alt="">
+          </a>
+          <div class="adl-card__info">
+            <h3 class="adl-card__title"><a href="#wool-beanie">Wool Beanie</a></h3>
+            <p class="adl-card__price"><span>$24.00</span></p>
+          </div>
+          <adl-quick-add class="adl-quick-add">
+            <form method="post" action="/cart/add" class="adl-quick-add__form" novalidate>
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="id" value="1004">
+              <button type="submit" class="adl-button adl-quick-add__button" data-demo-btn="1004">
+                <span class="adl-quick-add__label">Add to cart</span>
+                <span class="adl-spinner" aria-hidden="true"></span>
+              </button>
+              <p class="adl-quick-add__error" role="alert" data-adl-quick-add-error hidden></p>
+            </form>
+          </adl-quick-add>
+        </article>
+      </li>
+    </ul>
+  </main>
+
+  <adl-cart-drawer
+    id="AdlCartDrawer"
+    class="adl-cart-drawer"
+    data-section-id="adl-cart-drawer"
+    data-item-count="0"
+    data-msg-updated="Cart updated."
+    data-msg-removed="Item removed from cart."
+    data-msg-error="Something went wrong. Please try again."
+    data-msg-max-quantity="Only [quantity] available."
+  >
+    <dialog class="adl-cart-drawer__dialog" aria-labelledby="AdlCartDrawerTitle-adl-cart-drawer">
+      <div class="adl-cart-drawer__inner">
+        <header class="adl-cart-drawer__header">
+          <h2 id="AdlCartDrawerTitle-adl-cart-drawer" class="adl-cart-drawer__title">
+            Your cart
+            <span class="adl-cart-drawer__count" data-adl-region="count">(0)</span>
+          </h2>
+          <button type="button" class="adl-cart-drawer__close" data-adl-cart-close aria-label="Close cart" autofocus>
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </header>
+
+        <div class="adl-cart-drawer__shipping" data-adl-region="shipping"></div>
+        <div class="adl-cart-drawer__body" data-adl-region="items">
+          <div class="adl-cart-drawer__empty">
+            <p>Your cart is empty.</p>
+            <a href="#shop" class="adl-button adl-button--outline" data-adl-cart-close>Continue shopping</a>
+          </div>
+        </div>
+        <footer class="adl-cart-drawer__footer" data-adl-region="footer"></footer>
+
+        <p class="adl-cart-drawer__error" role="alert" data-adl-cart-error hidden></p>
+        <p class="adl-visually-hidden" role="status" aria-live="polite" data-adl-cart-status></p>
+      </div>
+    </dialog>
+  </adl-cart-drawer>
+
+  <script src="./mock-cart.js"></script>
+  <script src="../assets/adl-cart-drawer.js" defer="defer"></script>
+</body>
+</html>

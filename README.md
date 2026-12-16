@@ -15,7 +15,7 @@ Built and maintained by **[AsadDevLabs](https://www.asaddevlabs.site/)** · MIT 
 
 ![Demo of the cart drawer and quick add](preview/demo.gif)
 
-> _Demo GIF placeholder: add your recording at `preview/demo.gif`._
+> Want to test it locally without a Shopify store? Open [`demo/index.html`](demo/index.html) in any browser — it runs the real module JS/CSS against a lightweight offline Cart API stub.
 
 ---
 
@@ -85,8 +85,11 @@ shopify-ajax-cart-starter/
 │   ├── adl-cart-line-item.liquid# One cart line: stepper, remove, discounts, properties
 │   ├── adl-product-card.liquid  # Minimal product card used by the grid
 │   └── adl-quick-add.liquid     # Progressive-enhancement quick-add form
+├── demo/
+│   ├── index.html               # Local interactive preview (no Shopify store required)
+│   └── mock-cart.js             # Offline Cart + Section Rendering API stub for demo/
 ├── preview/
-│   └── demo.gif                 # Add your demo recording here
+│   └── demo.gif                 # Recorded interactive walkthrough
 ├── LICENSE
 └── README.md
 ```
