@@ -1,0 +1,29 @@
+{% doc %}
+  AsadDevLabs · Cart icon trigger (MIT License).
+  Opens the ADL cart drawer and shows a live item count. Without JavaScript it links to /cart.
+  Any element with the data-adl-cart-open attribute also opens the drawer.
+
+  @param {string} [label] - Accessible label for the link. Defaults to "Cart".
+  @param {string} [class] - Extra CSS classes for the link.
+
+  @example
+  {% render 'adl-cart-icon', label: 'Cart' %}
+{% enddoc %}
+{%- assign cart_label = label | default: 'Cart' | escape -%}
+<a
+  href="{{ routes.cart_url }}"
+  class="adl-cart-icon {{ class }}"
+  data-adl-cart-open
+  data-adl-cart-label="{{ cart_label }}"
+  aria-haspopup="dialog"
+  aria-expanded="false"
+  aria-label="{{ cart_label }} ({{ cart.item_count }})"
+>
+  <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none">
+    <path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <span class="adl-cart-icon__count" data-adl-cart-count aria-hidden="true"{% if cart.item_count == 0 %} hidden{% endif %}>
+    {{- cart.item_count -}}
+  </span>
+</a>

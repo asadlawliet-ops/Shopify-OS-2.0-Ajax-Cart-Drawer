@@ -1,0 +1,204 @@
+{%- comment -%}
+  AsadDevLabs · Quick-add product grid for Shopify Online Store 2.0
+  Showcases a collection with one-click Ajax add-to-cart into the ADL cart drawer.
+  Copyright (c) 2026 AsadDevLabs · https://www.asaddevlabs.site/ · MIT License
+{%- endcomment -%}
+
+{{ 'adl-cart-drawer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'adl-cart-drawer.js' | asset_url }}" defer="defer"></script>
+
+<div
+  class="adl-grid-wrap"
+  style="--adl-columns: {{ section.settings.columns_desktop }}; --adl-pad-top: {{ section.settings.padding_top }}px; --adl-pad-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {%- if section.settings.heading != blank -%}
+    <h2 class="adl-grid__heading">{{ section.settings.heading | escape }}</h2>
+  {%- endif -%}
+
+  <ul class="adl-grid" role="list">
+    {%- if section.settings.collection != blank and section.settings.collection.products_count > 0 -%}
+      {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+        <li class="adl-grid__item">
+          {% render 'adl-product-card',
+            product: product,
+            id_prefix: section.id,
+            image_ratio: section.settings.image_ratio,
+            show_secondary_image: section.settings.show_secondary_image,
+            labels: section.settings
+          %}
+        </li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..section.settings.products_to_show) -%}
+        <li class="adl-grid__item">
+          <article class="adl-card adl-card--placeholder">
+            <div class="adl-card__media" style="--adl-card-ratio: 4 / 5;">
+              {{ 'product-apparel-1' | placeholder_svg_tag: 'adl-card__img adl-card__img--placeholder' }}
+            </div>
+            <div class="adl-card__info">
+              <h3 class="adl-card__title">{{ section.settings.placeholder_title | escape }}</h3>
+              <p class="adl-card__price">{{ 1999 | money }}</p>
+            </div>
+          </article>
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .adl-grid-wrap {
+    padding-block: var(--adl-pad-top, 36px) var(--adl-pad-bottom, 36px);
+    padding-inline: 1.25rem;
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+  .adl-grid__heading {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    line-height: 1.15;
+  }
+  .adl-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 990px) {
+    .adl-grid {
+      grid-template-columns: repeat(var(--adl-columns, 4), minmax(0, 1fr));
+      gap: 2rem 1.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "ADL Quick-add grid",
+  "tag": "section",
+  "class": "adl-grid-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Product card"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "adapt",
+          "label": "Adapt to image"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "label": "Show second image on hover",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quick_add_label",
+      "label": "Quick add label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold out label",
+      "default": "Sold out"
+    },
+    {
+      "type": "text",
+      "id": "option_label",
+      "label": "Variant picker label",
+      "default": "Choose option"
+    },
+    {
+      "type": "text",
+      "id": "sale_label",
+      "label": "Sale badge label",
+      "default": "Sale"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_title",
+      "label": "Placeholder product title",
+      "info": "Shown while no collection is selected.",
+      "default": "Example product"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "ADL Quick-add grid"
+    }
+  ]
+}
+{% endschema %}

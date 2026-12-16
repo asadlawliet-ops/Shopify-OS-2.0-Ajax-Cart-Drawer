@@ -1,0 +1,63 @@
+{% doc %}
+  AsadDevLabs · Product card with quick add (MIT License).
+  Minimal, theme-agnostic card used by the ADL quick-add grid section.
+
+  @param {product} product - The product to render
+  @param {string} [id_prefix] - Unique prefix for element IDs, such as section.id
+  @param {string} [image_ratio] - "square", "portrait" or "adapt". Defaults to "portrait".
+  @param {boolean} [show_secondary_image] - Swap to the second media item on hover
+  @param {object} [labels] - Section settings containing quick_add_label, sold_out_label, sale_label, option_label
+
+  @example
+  {% render 'adl-product-card', product: product, id_prefix: section.id, labels: section.settings %}
+{% enddoc %}
+{%- liquid
+  assign ratio = '4 / 5'
+  case image_ratio
+    when 'square'
+      assign ratio = '1 / 1'
+    when 'adapt'
+      if product.featured_media
+        assign ratio = product.featured_media.aspect_ratio
+      endif
+  endcase
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+<article class="adl-card">
+  <a href="{{ product.url }}" class="adl-card__media" style="--adl-card-ratio: {{ ratio }};" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 25vw, 50vw', class: 'adl-card__img', alt: '' }}
+      {%- if show_secondary_image and product.media[1] -%}
+        {{ product.media[1] | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 25vw, 50vw', class: 'adl-card__img adl-card__img--secondary', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'adl-card__img adl-card__img--placeholder' }}
+    {%- endif -%}
+    {%- if on_sale and labels.sale_label != blank -%}
+      <span class="adl-card__badge">{{ labels.sale_label | escape }}</span>
+    {%- endif -%}
+  </a>
+
+  <div class="adl-card__info">
+    <h3 class="adl-card__title">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    </h3>
+    <p class="adl-card__price">
+      <span>{{ product.price | money }}</span>
+      {%- if on_sale -%}
+        <s>{{ product.compare_at_price | money }}</s>
+      {%- endif -%}
+    </p>
+  </div>
+
+  {% render 'adl-quick-add',
+    product: product,
+    id_prefix: id_prefix,
+    label: labels.quick_add_label,
+    sold_out_label: labels.sold_out_label,
+    option_label: labels.option_label
+  %}
+</article>

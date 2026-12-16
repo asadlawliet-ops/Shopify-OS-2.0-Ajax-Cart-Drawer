@@ -1,0 +1,59 @@
+{% doc %}
+  AsadDevLabs · Quick-add form (MIT License).
+  Progressive enhancement: a native POST to /cart/add that the adl-quick-add Web Component
+  upgrades to an Ajax add which refreshes and opens the ADL cart drawer.
+  Products with multiple variants get a compact variant picker.
+
+  @param {product} product - The product to add
+  @param {string} [id_prefix] - Unique prefix for element IDs, such as section.id
+  @param {string} [label] - Button label. Defaults to "Add to cart".
+  @param {string} [sold_out_label] - Label when no variant is available. Defaults to "Sold out".
+  @param {string} [option_label] - Accessible label for the variant picker. Defaults to "Choose option".
+
+  @example
+  {% render 'adl-quick-add', product: card_product, id_prefix: section.id %}
+{% enddoc %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign button_label = label | default: 'Add to cart' | escape
+  assign sold_out_text = sold_out_label | default: 'Sold out' | escape
+  assign picker_label = option_label | default: 'Choose option' | escape
+  assign uid = id_prefix | default: 'adl' | append: '-' | append: product.id
+-%}
+<adl-quick-add class="adl-quick-add">
+  <form method="post" action="{{ routes.cart_add_url }}" class="adl-quick-add__form" novalidate>
+    <input type="hidden" name="form_type" value="product">
+    <input type="hidden" name="quantity" value="1">
+
+    {%- if product.has_only_default_variant -%}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+    {%- else -%}
+      <label class="adl-visually-hidden" for="AdlQuickAddVariant-{{ uid }}">{{ picker_label }}: {{ product.title | escape }}</label>
+      <select id="AdlQuickAddVariant-{{ uid }}" name="id" class="adl-quick-add__select">
+        {%- for product_variant in product.variants -%}
+          <option
+            value="{{ product_variant.id }}"
+            {% if product_variant.id == variant.id %}selected{% endif %}
+            {% unless product_variant.available %}disabled{% endunless %}
+          >
+            {{- product_variant.title | escape -}}
+            {%- unless product_variant.available %} ({{ sold_out_text }}){% endunless -%}
+          </option>
+        {%- endfor -%}
+      </select>
+    {%- endif -%}
+
+    <button
+      type="submit"
+      class="adl-button adl-quick-add__button"
+      {% unless product.available %}disabled aria-disabled="true"{% endunless %}
+    >
+      <span class="adl-quick-add__label">
+        {%- if product.available -%}{{ button_label }}{%- else -%}{{ sold_out_text }}{%- endif -%}
+      </span>
+      <span class="adl-spinner" aria-hidden="true"></span>
+    </button>
+
+    <p class="adl-quick-add__error" role="alert" data-adl-quick-add-error hidden></p>
+  </form>
+</adl-quick-add>
