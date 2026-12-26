@@ -24,7 +24,8 @@
   --md-sys-color-outline: #8f8577;
   --md-sys-color-outline-variant: #d8cfc0;
 
-  /* Material 3 Expressive Shape, State-Layer & Motion Tokens */
+  /* Material 3 Expressive Shape, State-Layer, Surface Tint & Motion Tokens */
+  --md-sys-color-surface-tint: var(--md-sys-color-primary);
   --md-sys-shape-corner-medium: 12px;
   --md-sys-shape-corner-large: 20px;
   --md-sys-shape-corner-extra-large: 28px;
@@ -34,6 +35,10 @@
   --md-sys-motion-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
   --md-sys-elevation-level1: 0 2px 8px rgba(20, 18, 15, 0.06);
   --md-sys-elevation-level2: 0 12px 30px rgba(20, 18, 15, 0.12);
+  --md-sys-elevation-hover-glow:
+    0 0 0 1px color-mix(in srgb, var(--md-sys-color-surface-tint) 18%, transparent),
+    0 0 28px -4px color-mix(in srgb, var(--md-sys-color-surface-tint) 20%, transparent),
+    var(--md-sys-elevation-level2);
 
   /* Backwards-compatible --adl-* Shopify Theme Editor tokens */
   --adl-color-bg: var(--md-sys-color-surface);
@@ -80,8 +85,13 @@
   --md-sys-color-on-surface-variant: #c4b9a9;
   --md-sys-color-outline: #4a453e;
   --md-sys-color-outline-variant: #2c2a26;
+  --md-sys-color-surface-tint: var(--md-sys-color-primary);
   --md-sys-elevation-level1: 0 2px 10px rgba(0, 0, 0, 0.32);
   --md-sys-elevation-level2: 0 18px 42px rgba(0, 0, 0, 0.54);
+  --md-sys-elevation-hover-glow:
+    0 0 0 1px color-mix(in srgb, var(--md-sys-color-surface-tint) 22%, transparent),
+    0 0 32px -4px color-mix(in srgb, var(--md-sys-color-surface-tint) 22%, transparent),
+    var(--md-sys-elevation-level2);
 
   --adl-color-bg: var(--md-sys-color-surface);
   --adl-color-text: var(--md-sys-color-on-surface);
