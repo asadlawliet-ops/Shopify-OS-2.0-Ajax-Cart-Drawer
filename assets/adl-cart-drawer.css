@@ -24,6 +24,17 @@
   --md-sys-color-outline: #8f8577;
   --md-sys-color-outline-variant: #d8cfc0;
 
+  /* Material 3 Expressive Shape, State-Layer & Motion Tokens */
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-pressed-opacity: 0.12;
+  --md-sys-motion-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-sys-elevation-level1: 0 2px 8px rgba(20, 18, 15, 0.06);
+  --md-sys-elevation-level2: 0 12px 30px rgba(20, 18, 15, 0.12);
+
   /* Backwards-compatible --adl-* Shopify Theme Editor tokens */
   --adl-color-bg: var(--md-sys-color-surface);
   --adl-color-text: var(--md-sys-color-on-surface);
@@ -69,6 +80,8 @@
   --md-sys-color-on-surface-variant: #c4b9a9;
   --md-sys-color-outline: #4a453e;
   --md-sys-color-outline-variant: #2c2a26;
+  --md-sys-elevation-level1: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --md-sys-elevation-level2: 0 18px 42px rgba(0, 0, 0, 0.54);
 
   --adl-color-bg: var(--md-sys-color-surface);
   --adl-color-text: var(--md-sys-color-on-surface);
@@ -690,19 +703,24 @@ html.adl-scroll-lock {
   border-color: var(--adl-color-accent);
 }
 
-/* M3 Filled Tonal Quick-Add Button */
+/* M3 Filled Tonal -> Bold Primary Quick-Add Button */
 .adl-quick-add__button {
   width: 100%;
-  min-height: 42px;
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-  border-color: transparent;
+  min-height: 44px;
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline);
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .adl-quick-add__button:hover {
   background: var(--adl-color-accent);
   color: var(--adl-color-accent-contrast);
+  border-color: var(--adl-color-accent);
   filter: none;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--adl-color-accent) 28%, transparent);
 }
 
 .adl-quick-add__button.is-loading .adl-quick-add__label {
@@ -719,25 +737,21 @@ html.adl-scroll-lock {
   display: none;
 }
 
-/* Product Card ----------------------------------------------------------- */
+/* Bold Full-Bleed M3 Expressive Product Card ----------------------------- */
 
 .adl-card {
   display: flex;
   flex-direction: column;
   height: 100%;
-  gap: 0.85rem;
+  gap: 0;
   color: var(--adl-color-text);
-}
-
-.adl-card .adl-quick-add {
-  margin-top: auto;
 }
 
 .adl-card__media {
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 0;
   background: var(--adl-color-surface);
   aspect-ratio: var(--adl-card-ratio, 4 / 5);
 }
@@ -748,7 +762,7 @@ html.adl-scroll-lock {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 320ms var(--adl-ease), transform 620ms var(--adl-ease);
+  transition: opacity 320ms var(--adl-ease), transform 680ms var(--md-sys-motion-emphasized, var(--adl-ease));
 }
 
 .adl-card__img--placeholder {
@@ -765,32 +779,54 @@ html.adl-scroll-lock {
   }
 
   .adl-card:hover .adl-card__img {
-    transform: scale(1.035);
+    transform: scale(1.05);
   }
 }
 
 /* M3 Assist / Sale Chip */
 .adl-card__badge {
   position: absolute;
-  top: 0.7rem;
-  left: 0.7rem;
-  padding: 0.25rem 0.72rem;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.28rem 0.78rem;
   border-radius: 9999px;
-  background: var(--adl-color-badge-bg);
-  color: var(--adl-color-badge-text);
-  font-size: 0.72rem;
+  background: var(--adl-color-accent);
+  color: var(--adl-color-accent-contrast);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.adl-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0.95rem;
+  padding: 1.1rem 1.15rem 1.15rem;
+  border-top: 1px solid var(--adl-color-border);
+  background: var(--md-sys-color-surface-container);
+}
+
+.adl-card__body .adl-quick-add {
+  margin-top: auto;
+}
+
+.adl-card__info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .adl-card__title {
   margin: 0;
   font-family: var(--adl-heading-font, inherit);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
 }
 
 .adl-card__title a {
@@ -799,26 +835,31 @@ html.adl-scroll-lock {
 }
 
 .adl-card__title a:hover {
-  text-decoration: underline;
+  color: var(--adl-color-accent);
 }
 
 .adl-card__price {
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin: 0.25rem 0 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+  margin: 0;
+  font-family: var(--adl-mono-font, inherit);
   font-size: 0.875rem;
   color: var(--adl-color-muted);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .adl-card__price span {
-  color: var(--adl-color-text);
+  color: var(--adl-color-accent);
   font-weight: 600;
 }
 
 .adl-card__price s {
+  font-size: 0.74rem;
   color: var(--adl-color-muted);
+  opacity: 0.78;
 }
 
 @media (prefers-reduced-motion: reduce) {

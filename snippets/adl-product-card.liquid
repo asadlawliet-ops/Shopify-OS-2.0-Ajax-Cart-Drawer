@@ -41,23 +41,25 @@
     {%- endif -%}
   </a>
 
-  <div class="adl-card__info">
-    <h3 class="adl-card__title">
-      <a href="{{ product.url }}">{{ product.title | escape }}</a>
-    </h3>
-    <p class="adl-card__price">
-      <span>{{ product.price | money }}</span>
-      {%- if on_sale -%}
-        <s>{{ product.compare_at_price | money }}</s>
-      {%- endif -%}
-    </p>
-  </div>
+  <div class="adl-card__body">
+    <div class="adl-card__info">
+      <h3 class="adl-card__title">
+        <a href="{{ product.url }}">{{ product.title | escape }}</a>
+      </h3>
+      <p class="adl-card__price">
+        <span>{{ product.price | money }}</span>
+        {%- if on_sale -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </p>
+    </div>
 
-  {% render 'adl-quick-add',
-    product: product,
-    id_prefix: id_prefix,
-    label: labels.quick_add_label,
-    sold_out_label: labels.sold_out_label,
-    option_label: labels.option_label
-  %}
+    {% render 'adl-quick-add',
+      product: product,
+      id_prefix: id_prefix,
+      label: labels.quick_add_label,
+      sold_out_label: labels.sold_out_label,
+      option_label: labels.option_label
+    %}
+  </div>
 </article>
