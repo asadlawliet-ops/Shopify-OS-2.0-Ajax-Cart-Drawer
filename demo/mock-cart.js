@@ -142,6 +142,13 @@
     }
   };
 
+  const updateApiTrace = (label) => {
+    const el = document.querySelector('[data-demo-api-trace]');
+    if (!el) return;
+    const textSpan = el.querySelector('span:last-child');
+    if (textSpan) textSpan.textContent = label;
+  };
+
   const nativeFetch = window.fetch.bind(window);
 
   window.fetch = async (input, init = {}) => {
@@ -149,8 +156,10 @@
     const isCart = /\/cart\/(add|change|update)\.js$/.test(url.pathname);
     if (!isCart && !url.searchParams.has('sections')) return nativeFetch(input, init);
 
-    await delay(220);
+    const t0 = performance.now();
+    await delay(210);
     const body = parseBody(init.body);
+    const elapsed = Math.max(1, Math.round(performance.now() - t0));
 
     if (url.pathname.endsWith('/cart/add.js')) {
       const product = PRODUCTS[body.id];
@@ -163,6 +172,7 @@
       if (line) line.quantity += qty;
       else state.items.unshift({ id: String(body.id), key: `${body.id}:demo`, quantity: qty });
       save();
+      updateApiTrace(`POST /cart/add.js · 200 OK · ${elapsed}ms · sections=${SECTION_ID}`);
       return json({ id: Number(body.id), quantity: qty, sections: { [SECTION_ID]: sectionHtml() } });
     }
 
@@ -174,15 +184,18 @@
         if (line.quantity === 0) state.items = state.items.filter((l) => l !== line);
       }
       save();
+      updateApiTrace(`POST /cart/change.js · 200 OK · ${elapsed}ms · bundled HTML`);
       return json({ ...cartJson(), sections: { [SECTION_ID]: sectionHtml() } });
     }
 
     if (url.pathname.endsWith('/cart/update.js')) {
       if (typeof body.note === 'string') state.note = body.note;
       save();
+      updateApiTrace(`POST /cart/update.js · 200 OK · ${elapsed}ms`);
       return json(cartJson());
     }
 
+    updateApiTrace(`GET ?sections=${SECTION_ID} · 200 OK · ${elapsed}ms`);
     return json({ [SECTION_ID]: sectionHtml() });
   };
 
@@ -191,6 +204,7 @@
       state.items = [];
       state.note = '';
       save();
+      updateApiTrace(`RESET · GET ?sections=${SECTION_ID}`);
       document.dispatchEvent(new CustomEvent('adl:cart:refresh'));
     },
     setTheme(theme) {
@@ -204,7 +218,7 @@
       document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
         const active = btn.dataset.themeBtn === t;
         btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
+        btn.setAttribute('aria-checked', String(active));
       });
       document.dispatchEvent(new CustomEvent('adl:cart:refresh'));
     },

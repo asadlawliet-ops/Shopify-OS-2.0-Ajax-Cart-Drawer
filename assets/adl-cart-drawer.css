@@ -1,48 +1,92 @@
 /*
  * AsadDevLabs · Ajax Cart Drawer + Quick-Add for Shopify Online Store 2.0
- * Editorial light & obsidian dark themes via --adl-* CSS custom properties.
+ * Official Google Material Design 3 Tonal Token System · Swiss-Bauhaus Palette
+ * Dark Obsidian & Sandstone (#0E0E0E / #DE9763) · Warm Alabaster Light (#F7F3EA / #7E4D2D)
  * Copyright (c) 2026 AsadDevLabs · https://www.asaddevlabs.site/ · MIT License
  */
 
 :root {
-  --adl-color-bg: #ffffff;
-  --adl-color-text: #141414;
-  --adl-color-accent: #141414;
-  --adl-color-accent-contrast: #ffffff;
-  --adl-color-badge-bg: #ffffff;
-  --adl-color-badge-text: #141414;
-  --adl-color-shipping-bg: #f6f3ee;
-  --adl-color-card-bg: #ffffff;
-  --adl-color-muted: color-mix(in srgb, var(--adl-color-text) 58%, transparent);
-  --adl-color-border: color-mix(in srgb, var(--adl-color-text) 11%, transparent);
-  --adl-color-surface: color-mix(in srgb, var(--adl-color-text) 4%, var(--adl-color-bg));
-  --adl-color-success: #15803d;
-  --adl-color-error: #dc2626;
-  --adl-color-overlay: rgb(10 10 12 / 0.36);
-  --adl-radius: 10px;
+  /* Material 3 Light Alabaster & Espresso Umber Tokens */
+  --md-sys-color-background: #f7f3ea;
+  --md-sys-color-surface: #fbf8f1;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f4efe4;
+  --md-sys-color-surface-container: #eee7d9;
+  --md-sys-color-surface-container-high: #e6decd;
+  --md-sys-color-surface-container-highest: #ddd3be;
+  --md-sys-color-primary: #7e4d2d;
+  --md-sys-color-on-primary: #fffbf0;
+  --md-sys-color-primary-container: #f0d9c4;
+  --md-sys-color-on-primary-container: #2b1609;
+  --md-sys-color-secondary: #b8531e;
+  --md-sys-color-on-surface: #141413;
+  --md-sys-color-on-surface-variant: #4f483e;
+  --md-sys-color-outline: #8f8577;
+  --md-sys-color-outline-variant: #d8cfc0;
+
+  /* Backwards-compatible --adl-* Shopify Theme Editor tokens */
+  --adl-color-bg: var(--md-sys-color-surface);
+  --adl-color-text: var(--md-sys-color-on-surface);
+  --adl-color-accent: var(--md-sys-color-primary);
+  --adl-color-accent-contrast: var(--md-sys-color-on-primary);
+  --adl-color-badge-bg: var(--md-sys-color-primary-container);
+  --adl-color-badge-text: var(--md-sys-color-on-primary-container);
+  --adl-color-shipping-bg: var(--md-sys-color-surface-container-low);
+  --adl-color-card-bg: var(--md-sys-color-surface-container-lowest);
+  --adl-color-muted: var(--md-sys-color-on-surface-variant);
+  --adl-color-border: var(--md-sys-color-outline-variant);
+  --adl-color-surface: var(--md-sys-color-surface-container);
+  --adl-color-surface-high: var(--md-sys-color-surface-container-high);
+  --adl-color-success: #1f6b3a;
+  --adl-color-success-bg: #dcf2e3;
+  --adl-color-error: #a62b2b;
+  --adl-color-error-bg: #fae0e0;
+  --adl-color-overlay: rgba(20, 18, 15, 0.44);
+  --adl-radius: 16px;
   --adl-drawer-width: 440px;
   --adl-space: 1.5rem;
   --adl-font-size: 0.9375rem;
-  --adl-duration: 360ms;
-  --adl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --adl-duration: 340ms;
+  --adl-ease: cubic-bezier(0.2, 0, 0, 1);
   --adl-focus-ring: 0 0 0 2px var(--adl-color-bg), 0 0 0 4px var(--adl-color-accent);
 }
 
 [data-adl-theme='dark'] {
-  --adl-color-bg: #111113;
-  --adl-color-text: #f5f5f5;
-  --adl-color-accent: #f14f16;
-  --adl-color-accent-contrast: #ffffff;
-  --adl-color-badge-bg: #f14f16;
-  --adl-color-badge-text: #ffffff;
-  --adl-color-shipping-bg: #18181b;
-  --adl-color-card-bg: #141416;
-  --adl-color-muted: rgb(245 245 245 / 0.56);
-  --adl-color-border: rgb(255 255 255 / 0.1);
-  --adl-color-surface: #1b1b1f;
-  --adl-color-success: #22c55e;
-  --adl-color-error: #f87171;
-  --adl-color-overlay: rgb(0 0 0 / 0.56);
+  /* Material 3 Dark Obsidian & Sandstone Tokens */
+  --md-sys-color-background: #0e0e0e;
+  --md-sys-color-surface: #141413;
+  --md-sys-color-surface-container-lowest: #111110;
+  --md-sys-color-surface-container-low: #161614;
+  --md-sys-color-surface-container: #1b1a18;
+  --md-sys-color-surface-container-high: #23221f;
+  --md-sys-color-surface-container-highest: #2e2c28;
+  --md-sys-color-primary: #de9763;
+  --md-sys-color-on-primary: #1a0f07;
+  --md-sys-color-primary-container: #7e4d2d;
+  --md-sys-color-on-primary-container: #fffbf0;
+  --md-sys-color-secondary: #d06328;
+  --md-sys-color-on-surface: #fffbf0;
+  --md-sys-color-on-surface-variant: #c4b9a9;
+  --md-sys-color-outline: #4a453e;
+  --md-sys-color-outline-variant: #2c2a26;
+
+  --adl-color-bg: var(--md-sys-color-surface);
+  --adl-color-text: var(--md-sys-color-on-surface);
+  --adl-color-accent: var(--md-sys-color-primary);
+  --adl-color-accent-contrast: var(--md-sys-color-on-primary);
+  --adl-color-badge-bg: var(--md-sys-color-primary-container);
+  --adl-color-badge-text: var(--md-sys-color-on-primary-container);
+  --adl-color-shipping-bg: var(--md-sys-color-surface-container);
+  --adl-color-card-bg: var(--md-sys-color-surface-container);
+  --adl-color-muted: var(--md-sys-color-on-surface-variant);
+  --adl-color-border: var(--md-sys-color-outline-variant);
+  --adl-color-surface: var(--md-sys-color-surface-container-high);
+  --adl-color-surface-high: var(--md-sys-color-surface-container-highest);
+  --adl-color-success: #86d49b;
+  --adl-color-success-bg: #172d1e;
+  --adl-color-error: #f29b9b;
+  --adl-color-error-bg: #3a1d1d;
+  --adl-color-overlay: rgba(6, 6, 5, 0.68);
 }
 
 html.adl-scroll-lock {
@@ -61,7 +105,7 @@ html.adl-scroll-lock {
   border: 0;
 }
 
-/* Buttons ---------------------------------------------------------------- */
+/* Material 3 Pill Buttons ------------------------------------------------ */
 
 .adl-button {
   display: inline-flex;
@@ -69,33 +113,33 @@ html.adl-scroll-lock {
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.75rem 1.25rem;
-  border: 1px solid var(--adl-color-accent);
-  border-radius: var(--adl-radius);
+  padding: 0.7rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
   background: var(--adl-color-accent);
   color: var(--adl-color-accent-contrast);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: -0.005em;
+  letter-spacing: 0.005em;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 220ms var(--adl-ease),
-    border-color 220ms var(--adl-ease),
-    opacity 220ms var(--adl-ease),
-    transform 160ms var(--adl-ease),
-    box-shadow 220ms var(--adl-ease);
+    background-color 180ms var(--adl-ease),
+    border-color 180ms var(--adl-ease),
+    filter 180ms var(--adl-ease),
+    transform 140ms var(--adl-ease),
+    box-shadow 180ms var(--adl-ease);
 }
 
 .adl-button:hover {
-  opacity: 0.92;
-  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 }
 
 .adl-button:active {
-  transform: translateY(0) scale(0.985);
+  transform: scale(0.985);
 }
 
 .adl-button:focus-visible,
@@ -111,17 +155,19 @@ html.adl-scroll-lock {
   opacity: 0.45;
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .adl-button--outline {
   background: transparent;
   color: var(--adl-color-text);
-  border-color: var(--adl-color-border);
+  border-color: var(--md-sys-color-outline);
 }
 
 .adl-button--outline:hover {
   background: var(--adl-color-surface);
-  opacity: 1;
+  filter: none;
+  box-shadow: none;
 }
 
 .adl-button--block {
@@ -150,47 +196,51 @@ html.adl-scroll-lock {
   }
 }
 
-/* Cart icon -------------------------------------------------------------- */
+/* M3 Icon Button — Cart Trigger ------------------------------------------ */
 
 .adl-cart-icon {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  color: inherit;
-  border-radius: var(--adl-radius);
-  transition: background-color 200ms var(--adl-ease);
+  width: 40px;
+  height: 40px;
+  color: var(--adl-color-text);
+  border-radius: 9999px;
+  border: 1px solid var(--adl-color-border);
+  background: var(--md-sys-color-surface-container-low);
+  transition: background-color 180ms var(--adl-ease), border-color 180ms var(--adl-ease);
 }
 
 .adl-cart-icon:hover {
   background: var(--adl-color-surface);
+  border-color: var(--md-sys-color-outline);
 }
 
 .adl-cart-icon__count {
   position: absolute;
-  top: 4px;
-  right: 2px;
-  min-width: 18px;
-  height: 18px;
+  top: -3px;
+  right: -3px;
+  min-width: 19px;
+  height: 19px;
   padding: 0 5px;
-  border-radius: 999px;
+  border-radius: 9999px;
   background: var(--adl-color-accent);
   color: var(--adl-color-accent-contrast);
   font-size: 0.6875rem;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 19px;
   text-align: center;
   font-variant-numeric: tabular-nums;
-  transition: transform 240ms var(--adl-ease);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transition: transform 220ms var(--adl-ease);
 }
 
 .adl-cart-icon__count[hidden] {
   display: none;
 }
 
-/* Drawer shell ----------------------------------------------------------- */
+/* M3 Modal Side Sheet — Cart Drawer Shell -------------------------------- */
 
 .adl-cart-drawer__dialog {
   position: fixed;
@@ -203,13 +253,21 @@ html.adl-scroll-lock {
   padding: 0;
   border: 0;
   border-left: 1px solid var(--adl-color-border);
+  border-radius: 28px 0 0 28px;
   background: var(--adl-color-bg);
   color: var(--adl-color-text);
   font-size: var(--adl-font-size);
-  box-shadow: -28px 0 64px rgb(0 0 0 / 0.24);
+  box-shadow: -28px 0 64px rgba(0, 0, 0, 0.36);
   transform: translate3d(100%, 0, 0);
   transition: transform var(--adl-duration) var(--adl-ease);
   will-change: transform;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .adl-cart-drawer__dialog {
+    border-radius: 0;
+  }
 }
 
 .adl-cart-drawer__dialog[open] {
@@ -222,6 +280,7 @@ html.adl-scroll-lock {
 
 .adl-cart-drawer__dialog::backdrop {
   background: var(--adl-color-overlay);
+  backdrop-filter: blur(4px);
   opacity: 0;
   transition: opacity var(--adl-duration) var(--adl-ease);
 }
@@ -242,26 +301,24 @@ html.adl-scroll-lock {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.25rem var(--adl-space);
+  padding: 1.35rem var(--adl-space) 1.15rem;
   border-bottom: 1px solid var(--adl-color-border);
 }
 
 .adl-cart-drawer__title {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  font-family: var(--adl-heading-font, inherit);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
 }
 
 .adl-cart-drawer__count {
-  color: var(--adl-color-muted);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-[data-adl-theme='dark'] .adl-cart-drawer__count {
   color: var(--adl-color-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-left: 0.2rem;
 }
 
 .adl-cart-drawer__close {
@@ -271,12 +328,12 @@ html.adl-scroll-lock {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 0;
-  border-radius: var(--adl-radius);
-  background: transparent;
+  border: 1px solid var(--adl-color-border);
+  border-radius: 9999px;
+  background: var(--md-sys-color-surface-container-low);
   color: var(--adl-color-muted);
   cursor: pointer;
-  transition: background-color 180ms var(--adl-ease), color 180ms var(--adl-ease);
+  transition: background-color 160ms var(--adl-ease), color 160ms var(--adl-ease);
 }
 
 .adl-cart-drawer__close:hover {
@@ -284,25 +341,21 @@ html.adl-scroll-lock {
   color: var(--adl-color-text);
 }
 
-/* Free shipping ---------------------------------------------------------- */
+/* Free Shipping M3 Tonal Card -------------------------------------------- */
 
 .adl-cart-drawer__shipping:not(:empty) {
-  padding: 1rem var(--adl-space);
-  background: var(--adl-color-shipping-bg);
-  border-bottom: 1px solid var(--adl-color-border);
-}
-
-[data-adl-theme='dark'] .adl-cart-drawer__shipping:not(:empty) {
   margin: 1rem var(--adl-space) 0;
-  padding: 0.9rem 1rem;
+  padding: 0.95rem 1.05rem;
   border: 1px solid var(--adl-color-border);
   border-radius: var(--adl-radius);
+  background: var(--adl-color-shipping-bg);
 }
 
 .adl-cart-drawer__shipping-msg {
-  margin: 0 0 0.625rem;
-  font-size: 0.875rem;
+  margin: 0 0 0.65rem;
+  font-size: 0.85rem;
   line-height: 1.35;
+  color: var(--adl-color-text);
 }
 
 .adl-cart-drawer__shipping-msg.is-unlocked {
@@ -313,8 +366,8 @@ html.adl-scroll-lock {
 .adl-progress {
   height: 6px;
   overflow: hidden;
-  border-radius: 999px;
-  background: var(--adl-color-border);
+  border-radius: 9999px;
+  background: var(--adl-color-surface-high);
 }
 
 .adl-progress__fill {
@@ -323,14 +376,14 @@ html.adl-scroll-lock {
   height: 100%;
   border-radius: inherit;
   background: var(--adl-color-accent);
-  transition: width 550ms var(--adl-ease), background-color 300ms var(--adl-ease);
+  transition: width 500ms var(--adl-ease), background-color 260ms var(--adl-ease);
 }
 
 .adl-cart-drawer__shipping-msg.is-unlocked + .adl-progress .adl-progress__fill {
   background: var(--adl-color-success);
 }
 
-/* Line items ------------------------------------------------------------- */
+/* Line Items ------------------------------------------------------------- */
 
 .adl-cart-drawer__body {
   flex: 1 1 auto;
@@ -350,9 +403,9 @@ html.adl-scroll-lock {
   display: grid;
   grid-template-columns: 76px 1fr auto;
   gap: 1rem;
-  padding: 1.125rem 0;
+  padding: 1.15rem 0;
   border-bottom: 1px solid var(--adl-color-border);
-  transition: opacity 220ms var(--adl-ease);
+  transition: opacity 200ms var(--adl-ease);
 }
 
 .adl-line.is-busy {
@@ -363,7 +416,8 @@ html.adl-scroll-lock {
 .adl-line__media {
   display: block;
   overflow: hidden;
-  border-radius: calc(var(--adl-radius) * 0.85);
+  border-radius: 12px;
+  border: 1px solid var(--adl-color-border);
   background: var(--adl-color-surface);
   aspect-ratio: 4 / 5;
 }
@@ -405,15 +459,21 @@ html.adl-scroll-lock {
 }
 
 .adl-line__discount {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 9999px;
+  background: var(--adl-color-success-bg);
   color: var(--adl-color-success);
-  font-weight: 500;
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
 .adl-line__controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.875rem;
+  gap: 0.85rem;
   margin-top: 0.75rem;
 }
 
@@ -435,28 +495,31 @@ html.adl-scroll-lock {
 }
 
 .adl-line__remove {
-  padding: 0.25rem 0;
+  padding: 0.25rem 0.5rem;
   border: 0;
-  background: none;
+  border-radius: 9999px;
+  background: transparent;
   color: var(--adl-color-muted);
   font: inherit;
-  font-size: 0.8125rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 0.78rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: color 180ms var(--adl-ease);
+  transition: background-color 160ms var(--adl-ease), color 160ms var(--adl-ease);
 }
 
 .adl-line__remove:hover {
+  background: var(--adl-color-surface);
   color: var(--adl-color-text);
 }
 
+/* M3 Pill Quantity Stepper */
 .adl-qty {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--adl-color-border);
-  border-radius: calc(var(--adl-radius) * 0.8);
-  background: var(--adl-color-bg);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 9999px;
+  background: var(--md-sys-color-surface-container-low);
+  overflow: hidden;
 }
 
 .adl-qty__btn {
@@ -464,29 +527,29 @@ html.adl-scroll-lock {
   align-items: center;
   justify-content: center;
   width: 32px;
-  height: 32px;
+  height: 30px;
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   cursor: pointer;
-  transition: background-color 160ms var(--adl-ease);
+  transition: background-color 150ms var(--adl-ease);
 }
 
 .adl-qty__btn:hover {
-  background: var(--adl-color-surface);
+  background: var(--adl-color-surface-high);
 }
 
 .adl-qty__input {
-  width: 2.25rem;
-  height: 32px;
+  width: 2.15rem;
+  height: 30px;
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   text-align: center;
   font-variant-numeric: tabular-nums;
   appearance: textfield;
@@ -499,7 +562,7 @@ html.adl-scroll-lock {
   -webkit-appearance: none;
 }
 
-/* Empty state ------------------------------------------------------------ */
+/* Empty State ------------------------------------------------------------ */
 
 .adl-cart-drawer__empty {
   display: grid;
@@ -521,7 +584,7 @@ html.adl-scroll-lock {
   gap: 0.75rem;
   padding: 1.25rem var(--adl-space) 1.5rem;
   border-top: 1px solid var(--adl-color-border);
-  background: var(--adl-color-bg);
+  background: var(--md-sys-color-surface-container-low);
 }
 
 .adl-cart-drawer__discounts {
@@ -542,8 +605,8 @@ html.adl-scroll-lock {
 }
 
 .adl-cart-drawer__subtotal {
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: 700;
+  font-size: 1.05rem;
 }
 
 .adl-cart-drawer__subtotal-value {
@@ -553,21 +616,22 @@ html.adl-scroll-lock {
 .adl-cart-drawer__note-text {
   margin: 0 0 0.25rem;
   color: var(--adl-color-muted);
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
 }
 
 .adl-cart-drawer__order-note summary {
   cursor: pointer;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
 .adl-cart-drawer__order-note textarea {
   box-sizing: border-box;
   width: 100%;
   margin-top: 0.5rem;
-  padding: 0.625rem;
-  border: 1px solid var(--adl-color-border);
-  border-radius: var(--adl-radius);
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 12px;
   background: var(--adl-color-bg);
   color: inherit;
   font: inherit;
@@ -580,18 +644,18 @@ html.adl-scroll-lock {
 
 .adl-cart-drawer__error {
   margin: 0 var(--adl-space) var(--adl-space);
-  padding: 0.625rem 0.875rem;
-  border-radius: var(--adl-radius);
-  background: color-mix(in srgb, var(--adl-color-error) 12%, var(--adl-color-bg));
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  background: var(--adl-color-error-bg);
   color: var(--adl-color-error);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
 }
 
 .adl-cart-drawer__error[hidden] {
   display: none;
 }
 
-/* Quick add -------------------------------------------------------------- */
+/* Quick Add -------------------------------------------------------------- */
 
 .adl-quick-add {
   display: block;
@@ -599,42 +663,46 @@ html.adl-scroll-lock {
 
 .adl-quick-add__form {
   display: grid;
-  gap: 0.625rem;
+  gap: 0.6rem;
   margin: 0;
 }
 
 .adl-quick-add__select {
   box-sizing: border-box;
   width: 100%;
-  min-height: 42px;
-  padding: 0 2.25rem 0 0.875rem;
-  border: 1px solid var(--adl-color-border);
-  border-radius: calc(var(--adl-radius) * 0.85);
-  background-color: var(--adl-color-bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5l3 3 3-3' stroke='%23888' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  min-height: 40px;
+  padding: 0 2.25rem 0 0.9rem;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 12px;
+  background-color: var(--md-sys-color-surface-container-low);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5l3 3 3-3' stroke='%23998f80' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.85rem center;
   color: var(--adl-color-text);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   appearance: none;
   cursor: pointer;
+  transition: border-color 160ms var(--adl-ease);
 }
 
+.adl-quick-add__select:hover {
+  border-color: var(--adl-color-accent);
+}
+
+/* M3 Filled Tonal Quick-Add Button */
 .adl-quick-add__button {
   width: 100%;
+  min-height: 42px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: transparent;
 }
 
-[data-adl-theme='dark'] .adl-quick-add__button {
-  background: #1b1b1f;
-  border-color: rgb(255 255 255 / 0.12);
-  color: #f5f5f5;
-}
-
-[data-adl-theme='dark'] .adl-quick-add__button:hover {
-  background: #25252b;
-  border-color: rgb(255 255 255 / 0.22);
-  opacity: 1;
+.adl-quick-add__button:hover {
+  background: var(--adl-color-accent);
+  color: var(--adl-color-accent-contrast);
+  filter: none;
 }
 
 .adl-quick-add__button.is-loading .adl-quick-add__label {
@@ -651,13 +719,13 @@ html.adl-scroll-lock {
   display: none;
 }
 
-/* Product card ----------------------------------------------------------- */
+/* Product Card ----------------------------------------------------------- */
 
 .adl-card {
   display: flex;
   flex-direction: column;
   height: 100%;
-  gap: 0.875rem;
+  gap: 0.85rem;
   color: var(--adl-color-text);
 }
 
@@ -669,7 +737,7 @@ html.adl-scroll-lock {
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: calc(var(--adl-radius) * 0.9);
+  border-radius: 14px;
   background: var(--adl-color-surface);
   aspect-ratio: var(--adl-card-ratio, 4 / 5);
 }
@@ -680,7 +748,7 @@ html.adl-scroll-lock {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 320ms var(--adl-ease), transform 650ms var(--adl-ease);
+  transition: opacity 320ms var(--adl-ease), transform 620ms var(--adl-ease);
 }
 
 .adl-card__img--placeholder {
@@ -701,26 +769,28 @@ html.adl-scroll-lock {
   }
 }
 
+/* M3 Assist / Sale Chip */
 .adl-card__badge {
   position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
-  padding: 0.275rem 0.7rem;
-  border-radius: 999px;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.25rem 0.72rem;
+  border-radius: 9999px;
   background: var(--adl-color-badge-bg);
   color: var(--adl-color-badge-text);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
 .adl-card__title {
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.35;
+  font-family: var(--adl-heading-font, inherit);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
 }
 
 .adl-card__title a {
@@ -744,7 +814,7 @@ html.adl-scroll-lock {
 
 .adl-card__price span {
   color: var(--adl-color-text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .adl-card__price s {

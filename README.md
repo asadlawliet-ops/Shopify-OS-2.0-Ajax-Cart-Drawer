@@ -1,44 +1,48 @@
 <div align="center">
 
+<img src="demo/assets/logo.png" alt="AsadDevLabs Logo" width="60" height="60" />
+
 # Shopify OS 2.0 Ajax Cart Drawer + Quick-Add
 
-**A zero-dependency, drop-in cart drawer and quick-add module for any Shopify Online Store 2.0 theme — shipping with built-in Light Editorial and Dark Obsidian themes.**
+**A zero-dependency, drop-in cart drawer and quick-add module for any Shopify Online Store 2.0 theme — styled with Google Material Design 3 tonal tokens and AsadDevLabs' Swiss-Bauhaus Obsidian & Sandstone (Dark) + Warm Alabaster (Light) themes.**
 
 Built and maintained by **[AsadDevLabs](https://www.asaddevlabs.site/)** · MIT License
 
-![Liquid](https://img.shields.io/badge/Liquid-OS%202.0-95BF47?logo=shopify&logoColor=white)
-![Vanilla JS](https://img.shields.io/badge/JS-ES2022%20Web%20Components-F7DF1E?logo=javascript&logoColor=black)
-![Bundle](https://img.shields.io/badge/JS%20size-~5%20KB%20gzipped-141414)
-![Themes](https://img.shields.io/badge/Themes-Light%20%26%20Dark-F14F16)
-![License](https://img.shields.io/badge/license-MIT-141414)
+![Liquid](https://img.shields.io/badge/Liquid-OS%202.0-0E0E0E?logo=shopify&logoColor=95BF47)
+![Vanilla JS](https://img.shields.io/badge/JS-ES2022%20Web%20Components-7E4D2D)
+![Design System](https://img.shields.io/badge/Design-Google_Material_3-DE9763)
+![Bundle](https://img.shields.io/badge/JS%20size-~5%20KB%20gzipped-141413)
+![License](https://img.shields.io/badge/license-MIT-141413)
+
+**[Live Interactive Demo →](https://asadlawliet-ops.github.io/AsadDevLabs-Shopify-OS-2.0/)** · **[AsadDevLabs](https://www.asaddevlabs.site/)**
 
 </div>
 
 <br/>
 
-### Live Interaction Preview — Dark Obsidian Theme
+### Live Interaction Preview — Dark Obsidian & Sandstone (Material 3)
 
-![Dark Obsidian Ajax Cart Drawer and Quick-Add walkthrough](preview/demo-dark.gif)
+![Dark Obsidian and Sandstone Ajax Cart Drawer walkthrough](preview/demo-dark.gif)
 
-### Live Interaction Preview — Light Editorial Theme
+### Live Interaction Preview — Warm Alabaster Light (Material 3)
 
-![Light Editorial Ajax Cart Drawer and Quick-Add walkthrough](preview/demo-light.gif)
+![Warm Alabaster Light Ajax Cart Drawer walkthrough](preview/demo-light.gif)
 
-> **Try it locally without a Shopify store:** clone the repo and open [`demo/index.html`](demo/index.html) in any browser. It runs the real module JS & CSS with a live Light/Dark theme toggle against a lightweight offline Cart & Section Rendering API stub.
+> **Try it live or locally without a Shopify store:** open the **[Live Interactive Demo](https://asadlawliet-ops.github.io/AsadDevLabs-Shopify-OS-2.0/)** or clone the repo and open [`demo/index.html`](demo/index.html) in any browser. It runs the real module JS & CSS with an M3 Single-Select Segmented Light/Dark switcher and live Bundled Section Rendering API trace against a lightweight offline Cart API stub.
 
 ---
 
 ## Dual-Theme Visual Gallery
 
-Switch between **Light editorial** and **Dark obsidian** directly from the Shopify Theme Editor (`Theme preset` setting) or customize every token via `--adl-*` CSS custom properties.
+Switch between **Dark obsidian & sandstone** (`#0E0E0E` / `#DE9763`) and **Light warm alabaster** (`#F7F3EA` / `#7E4D2D`) directly from the Shopify Theme Editor (`Theme preset` setting) or customize every token via `--md-sys-color-*` and `--adl-*` CSS custom properties.
 
-| Dark Obsidian — Storefront Grid | Dark Obsidian — Ajax Cart Drawer |
+| Dark Obsidian & Sandstone — Storefront Grid | Dark Obsidian & Sandstone — M3 Cart Sheet |
 | :---: | :---: |
 | ![Dark Obsidian Storefront Grid](preview/dark-storefront.png) | ![Dark Obsidian Ajax Cart Drawer](preview/dark-drawer.png) |
 
-| Light Editorial — Storefront Grid | Light Editorial — Ajax Cart Drawer |
+| Warm Alabaster Light — Storefront Grid | Warm Alabaster Light — M3 Cart Sheet |
 | :---: | :---: |
-| ![Light Editorial Storefront Grid](preview/light-storefront.png) | ![Light Editorial Ajax Cart Drawer](preview/light-drawer.png) |
+| ![Warm Alabaster Storefront Grid](preview/light-storefront.png) | ![Warm Alabaster Ajax Cart Drawer](preview/light-drawer.png) |
 
 ---
 
@@ -111,8 +115,9 @@ shopify-ajax-cart-starter/
 │   ├── adl-product-card.liquid  # Minimal product card used by the grid
 │   └── adl-quick-add.liquid     # Progressive-enhancement quick-add form
 ├── demo/
-│   ├── index.html               # Local interactive preview with Light/Dark switcher
+│   ├── index.html               # Material 3 + Swiss-Bauhaus demo with live API trace
 │   ├── mock-cart.js             # Offline Cart + Section Rendering API stub for demo/
+│   ├── assets/logo.png          # AsadDevLabs monogram mark
 │   └── images/                  # Studio product photography (Light & Dark sets)
 ├── preview/
 │   ├── demo-dark.gif            # Recorded Dark Obsidian walkthrough
@@ -190,21 +195,22 @@ Open the theme editor. The **ADL Cart drawer** section lets you pick **Light edi
 All visual tokens are CSS custom properties. Set `data-adl-theme="dark"` on any parent container (or choose **Dark obsidian** in the Theme Editor) to switch palettes, or override any token in your theme CSS:
 
 ```css
-:root {
-  --adl-color-bg: #ffffff;
-  --adl-color-text: #141414;
-  --adl-color-accent: #141414;          /* buttons, progress bar, count bubble */
-  --adl-color-accent-contrast: #ffffff;
-  --adl-color-shipping-bg: #f6f3ee;
-  --adl-color-success: #15803d;
-  --adl-color-error: #dc2626;
-  --adl-color-overlay: rgb(10 10 12 / 0.36);
-  --adl-radius: 10px;
+/* Dark Obsidian & Sandstone (Material Design 3 Tonal Tokens) */
+[data-adl-theme='dark'] {
+  --md-sys-color-background: #0e0e0e;
+  --md-sys-color-surface: #141413;
+  --md-sys-color-primary: #de9763;
+  --md-sys-color-on-primary: #1a0f07;
+  --md-sys-color-primary-container: #7e4d2d;
+  --adl-color-bg: var(--md-sys-color-surface);
+  --adl-color-text: #fffbf0;
+  --adl-color-accent: var(--md-sys-color-primary);
+  --adl-color-accent-contrast: var(--md-sys-color-on-primary);
+  --adl-color-success: #86d49b;
+  --adl-radius: 16px;
   --adl-drawer-width: 440px;
-  --adl-space: 1.5rem;
-  --adl-font-size: 0.9375rem;
-  --adl-duration: 360ms;
-  --adl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --adl-duration: 340ms;
+  --adl-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 ```
 
